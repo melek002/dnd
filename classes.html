@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <title>CLASSES</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div class="header__container">
+        <div class="header__navigation">
+          <div class="header__menu menu">
+            <nav class="menu__body">
+              <nav class="menu__body">
+                <ul class="menu__list">
+                  <li class="menu__item"><a href="index.html" class="menu__link">Home</a></li>
+                  <li class="menu__item"><a href="gods.html" class="menu__link">Gods</a></li>
+                  <li class="menu__item"><a href="races.html" class="menu__link">Races</a></li>
+                  <li class="menu__item"><a href="classes.html" class="menu__link">Classes</a></li>
+                  <li class="menu__item"><a href="kingdoms.html" class="menu__link">Kingdoms</a></li>
+                </ul>
+              </nav>
+          </div>
+          <div class="header__actions actions-header">
+            <button type="button" class="menu__icon icon-menu"><span></span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="page">
+      <section class="page__main main main_pages" style="background: url('img/services/background_placeholder.png') center / cover no-repeat;">
+        <div class="main__container main__container_pages">
+          <h1 class="main__title">Classes</h1>
+          <div class="main__text main__text_pages">
+            Paths of power: magic, martial, and divine callings in your world.
+          </div>
+        </div>
+      </section>
+      <section class="classes-container">
+        <div class="class-search-container">
+          <input type="text" id="class-search" class="class-search" placeholder="Search classes or abilities..." />
+        </div>
+        <div id="classes-container">
+          <!-- Class cards will be dynamically loaded here -->
+          <div class="loading">Loading class data...</div>
+        </div>
+      </section>
+    </main>
+    
+  </div>
+  <script src="js/script.js"></script>
+  <script src="js/classes.js"></script>
+</body>
+
+</html>
+
+
