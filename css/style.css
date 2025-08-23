@@ -1413,7 +1413,7 @@ body {
   }
 }
 
-/* ****************RACES PAGE STYLES**************** */
+/* ************RACES PAGE STYLES**************** */
 
 /* Fantasy-themed race cards */
 .races-container {
@@ -2115,7 +2115,7 @@ body {
   .god-chip {
     min-width: 0;
     max-width: 100%;
-    width: 100%;
+       width: 100%;
     padding: 0.7rem 1rem 0.5rem 1rem;
   }
 }
@@ -2304,5 +2304,62 @@ body {
   }
   .hero-title {
     font-size: 1.5rem;
+  }
+}
+
+/* Mobile Navigation Fix */
+@media (max-width: 768px) {
+  .header__menu {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: -100vw;
+    width: 100vw;
+    height: 100vh;
+    background: #2d1a0b;
+    z-index: 1001;
+    transition: left 0.3s ease;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  body.menu-open .header__menu {
+    left: 0;
+  }
+  .icon-menu {
+    display: block;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+  .header__menu a {
+    color: #fff;
+    font-size: 2rem;
+    margin: 20px 0;
+    text-decoration: none;
+  }
+}
+
+/* Hide menu icon on desktop */
+@media (min-width: 769px) {
+  .icon-menu {
+    display: none;
+  }
+  .header__menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    background: none;
+    height: auto;
+    width: auto;
+  }
+  .header__menu a {
+    font-size: 1rem;
+    margin: 0 10px;
   }
 }
