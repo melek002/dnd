@@ -23,8 +23,7 @@ document.addEventListener('DOMContentLoaded', function() {
         menuLinks.forEach(link => {
             link.addEventListener('click', function() {
                 console.log('Menu link clicked, closing menu');
-                document.body.classList.remove('menu-open');
-                menuIcon.classList.remove('active');
+                closeMobileMenu();
             });
         });
         
@@ -33,9 +32,16 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!menuIcon.contains(e.target) && !menuBody.contains(e.target)) {
                 if (document.body.classList.contains('menu-open')) {
                     console.log('Clicking outside menu, closing');
-                    document.body.classList.remove('menu-open');
-                    menuIcon.classList.remove('active');
+                    closeMobileMenu();
                 }
+            }
+        });
+        
+        // Close menu on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+                console.log('Escape key pressed, closing menu');
+                closeMobileMenu();
             }
         });
     } else {
@@ -163,3 +169,16 @@ function initializeClassesPage() {
 
 // Global function to manually initialize classes (for debugging)
 window.initializeClassesPage = initializeClassesPage;
+
+// Global function to close mobile menu
+function closeMobileMenu() {
+    document.body.classList.remove('menu-open');
+    const menuIcon = document.querySelector('.icon-menu');
+    if (menuIcon) {
+        menuIcon.classList.remove('active');
+    }
+    console.log('Mobile menu closed');
+}
+
+// Make closeMobileMenu available globally
+window.closeMobileMenu = closeMobileMenu;
