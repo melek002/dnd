@@ -1,3 +1,36 @@
+// Additional class details data
+const CLASS_DETAILS = {
+  "Warrior": { "Damage Dice": "D8", "Recovery Dice": "D10", "Speed Modifier": "+1", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Knight": { "Damage Dice": "D8", "Recovery Dice": "D10", "Speed Modifier": "+1", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Berserker": { "Damage Dice": "D8", "Recovery Dice": "D10", "Speed Modifier": "0", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Gladiator": { "Damage Dice": "D10", "Recovery Dice": "D10", "Speed Modifier": "-1", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Samurai": { "Damage Dice": "D8", "Recovery Dice": "D10", "Speed Modifier": "+1", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "11": "1.0", "13": "1.0", "15": "1.0", "17": "1.0", "19": "1.0", "20": "1.0" } },
+  "Martial Artist": { "Damage Dice": "D8", "Recovery Dice": "D10", "Speed Modifier": "+1", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Battle Mage": { "Damage Dice": "D6", "Recovery Dice": "D10", "Speed Modifier": "+1", "Skills by Level": { "1": "5+5 Utility Spells", "3": "1", "5": "1", "7": "1", "9": "1", "10": "1", "11": "1", "13": "1", "14": "1", "15": "1", "17": "1", "18": "1", "19": "1", "20": "1" } },
+  "Mage": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Sorcerer": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Wizard": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Warlock": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Necromancer": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Guardian": { "Damage Dice": "D6", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Summoner": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Cleric": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Enchanter": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Assassin": { "Damage Dice": "D8", "Recovery Dice": "D10", "Speed Modifier": "+3", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Archer": { "Damage Dice": "D6", "Recovery Dice": "D10", "Speed Modifier": "+2", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Ninja": { "Damage Dice": "D6", "Recovery Dice": "D10", "Speed Modifier": "+4", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Lancer": { "Damage Dice": "D6", "Recovery Dice": "D10", "Speed Modifier": "+2", "Skills by Level": { "1": "5.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "3.0" } },
+  "Hunter": { "Damage Dice": "D6", "Recovery Dice": "D10", "Speed Modifier": "+2", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Gunslinger": { "Damage Dice": "D6", "Recovery Dice": "D10", "Speed Modifier": "+2", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "11": "1.0", "13": "1.0", "15": "1.0", "17": "1.0", "19": "1.0", "20": "1.0" } },
+  "Bard": { "Damage Dice": "D6", "Recovery Dice": "D8", "Speed Modifier": "+2", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Alchemist": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "3.0", "11": "1.0", "13": "1.0", "16": "1.0", "18": "2.0", "19": "1.0", "20": "3.0" } },
+  "Elementalist": { "Damage Dice": "D6", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Reaper": { "Damage Dice": "D8", "Recovery Dice": "D10", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Shaman": { "Damage Dice": "D6", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": { "1": "3.0", "4": "1.0", "7": "1.0", "10": "1.0", "13": "1.0", "16": "1.0", "19": "1.0", "20": "1.0" } },
+  "Slayer": { "Damage Dice": "D8", "Recovery Dice": "D10", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "11": "1.0", "13": "1.0", "15": "1.0", "17": "1.0", "19": "1.0", "20": "1.0" } },
+  "Paladin": { "Damage Dice": "D8", "Recovery Dice": "D10", "Speed Modifier": "0", "Skills by Level": { "1": "5.0", "3": "1.0", "5": "1.0", "7": "1.0", "9": "1.0", "10": "1.0", "11": "1.0", "13": "1.0", "14": "1.0", "15": "1.0", "17": "1.0", "18": "1.0", "19": "1.0", "20": "1.0" } },
+  "Artificer": { "Damage Dice": "D4", "Recovery Dice": "D8", "Speed Modifier": "0", "Skills by Level": {} }
+};
 // Class data loader and renderer
 class ClassDataRenderer {
     constructor() {
@@ -477,6 +510,9 @@ class ClassDataRenderer {
             return;
         }
 
+        // Track expanded class
+        let expandedClass = null;
+
         const classesHTML = this.classesData.classes.map(classInfo =>
             this.createClassCard(classInfo)
         ).join('');
@@ -489,6 +525,34 @@ class ClassDataRenderer {
 
         // Add animation on load
         this.animateCards();
+
+        // Accordion logic for details
+        const allCards = this.container.querySelectorAll('.class-card');
+        allCards.forEach(card => {
+            const btn = card.querySelector('.show-details-btn');
+            const details = card.querySelector('.class-details');
+            if (btn && details) {
+                btn.addEventListener('click', () => {
+                    // Collapse all others
+                    allCards.forEach(otherCard => {
+                        if (otherCard !== card) {
+                            const otherDetails = otherCard.querySelector('.class-details');
+                            const otherBtn = otherCard.querySelector('.show-details-btn');
+                            if (otherDetails) otherDetails.style.display = 'none';
+                            if (otherBtn) otherBtn.textContent = 'Show Details';
+                        }
+                    });
+                    // Toggle this one
+                    if (details.style.display === 'block') {
+                        details.style.display = 'none';
+                        btn.textContent = 'Show Details';
+                    } else {
+                        details.style.display = 'block';
+                        btn.textContent = 'Hide Details';
+                    }
+                });
+            }
+        });
     }
 
     createClassCard(classInfo) {
@@ -508,6 +572,26 @@ class ClassDataRenderer {
         // Get class-specific icon
         const classIcon = this.getClassIcon(classInfo.name);
 
+        // Get extra details
+        const details = CLASS_DETAILS[classInfo.name] || null;
+        let detailsHTML = '';
+        if (details) {
+            detailsHTML = `
+                <div class="class-details" style="display:none;">
+                  <div class="class-details-row"><strong>Damage Dice:</strong> <span>${details["Damage Dice"]}</span></div>
+                  <div class="class-details-row"><strong>Recovery Dice:</strong> <span>${details["Recovery Dice"]}</span></div>
+                  <div class="class-details-row"><strong>Speed Modifier:</strong> <span>${details["Speed Modifier"]}</span></div>
+                  <div class="class-details-row"><strong>Skills by Level:</strong></div>
+                  <table class="skills-by-level-table">
+                    <thead><tr><th>Level</th><th>Skills</th></tr></thead>
+                    <tbody>
+                      ${Object.entries(details["Skills by Level"]).map(([level, val]) => `<tr><td>${level}</td><td>${val}</td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+            `;
+        }
+
         return `
             <div class="class-card" data-class="${classInfo.name.toLowerCase()}">
                 <div class="class-header" onclick="toggleClassAbilities(this)">
@@ -524,6 +608,7 @@ class ClassDataRenderer {
                     <ul class="abilities-list">
                         ${abilitiesHTML}
                     </ul>
+                    ${details ? `<button class="show-details-btn">Show Details</button>${detailsHTML}` : ''}
                 </div>
                 <div class="class-footer">
                     <span class="ability-count">${classInfo.abilities.length} abilities</span>
