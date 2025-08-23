@@ -850,7 +850,7 @@ body {
     width: 1.875rem;
     height: 1.125rem;
     cursor: pointer;
-    z-index: 5;
+    z-index: 1001;
   }
 
   .icon-menu span,
@@ -909,6 +909,8 @@ body {
     flex-direction: column;
     row-gap: 5rem;
     border-right: 3px solid #654321;
+    z-index: 1000;
+    transition: left 0.3s ease;
   }
 
   .menu__body::before {
@@ -929,6 +931,19 @@ body {
 
   .menu-open .menu__body::before {
     left: 0;
+  }
+
+  /* Add backdrop overlay when menu is open */
+  .menu-open::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    pointer-events: none;
   }
 
   .menu__item {
@@ -1030,7 +1045,7 @@ body {
 }
 
 .race-card {
-  background: linear-gradient(145deg, #f4f1e8 0%, #e8dcc0 100%);
+  background: linear-gradient(145deg, rgba(244, 241, 232, 0.95) 0%, rgba(232, 220, 192, 0.95) 100%);
   border: 3px solid #8b4513;
   border-radius: 20px;
   padding: 2rem;
@@ -1043,6 +1058,23 @@ body {
   flex-direction: column;
   height: fit-content;
   align-self: start;
+}
+
+/* Add blurry background image to race cards */
+.race-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(8px) brightness(0.7);
+  opacity: 0.3;
+  z-index: -1;
+  transition: all 0.3s ease;
 }
 
 .race-card::before {
@@ -1061,76 +1093,152 @@ body {
   background: linear-gradient(90deg, #8b4513, #a0522d, #cd853f);
 }
 
+.race-card[data-race="human"]::after {
+  background-image: url('../img/races/human.jpg');
+}
+
 .race-card[data-race="elf"]::before {
   background: linear-gradient(90deg, #556b2f, #6b8e23, #8fbc8f);
+}
+
+.race-card[data-race="elf"]::after {
+  background-image: url('../img/races/elf.jpg');
 }
 
 .race-card[data-race="dwarf"]::before {
   background: linear-gradient(90deg, #8b4513, #a0522d, #cd853f);
 }
 
+.race-card[data-race="dwarf"]::after {
+  background-image: url('../img/races/dwarf.jpg');
+}
+
 .race-card[data-race="dragonborn"]::before {
   background: linear-gradient(90deg, #8b0000, #dc143c, #ff4500);
+}
+
+.race-card[data-race="dragonborn"]::after {
+  background-image: url('../img/races/dragonborn.jpg');
 }
 
 .race-card[data-race="goliath"]::before {
   background: linear-gradient(90deg, #696969, #808080, #a9a9a9);
 }
 
+.race-card[data-race="goliath"]::after {
+  background-image: url('../img/races/goliath.jpg');
+}
+
 .race-card[data-race="beastman"]::before {
   background: linear-gradient(90deg, #556b2f, #6b8e23, #8fbc8f);
+}
+
+.race-card[data-race="beastman"]::after {
+  background-image: url('../img/races/beastman.jpg');
 }
 
 .race-card[data-race="orc"]::before {
   background: linear-gradient(90deg, #2f4f4f, #556b2f, #6b8e23);
 }
 
+.race-card[data-race="orc"]::after {
+  background-image: url('../img/races/orc.jpg');
+}
+
 .race-card[data-race="tiefling"]::before {
   background: linear-gradient(90deg, #4b0082, #800080, #9932cc);
+}
+
+.race-card[data-race="tiefling"]::after {
+  background-image: url('../img/races/tiefling.jpg');
 }
 
 .race-card[data-race="merman"]::before {
   background: linear-gradient(90deg, #006994, #0080ff, #00bfff);
 }
 
+.race-card[data-race="merman"]::after {
+  background-image: url('../img/races/merman.jpg');
+}
+
 .race-card[data-race="lizardfolk"]::before {
   background: linear-gradient(90deg, #556b2f, #6b8e23, #8fbc8f);
+}
+
+.race-card[data-race="lizardfolk"]::after {
+  background-image: url('../img/races/lizardfolk.jpg');
 }
 
 .race-card[data-race="fairy"]::before {
   background: linear-gradient(90deg, #da70d6, #dda0dd, #ee82ee);
 }
 
+.race-card[data-race="fairy"]::after {
+  background-image: url('../img/races/fairy.jpg');
+}
+
 .race-card[data-race="firbolg"]::before {
   background: linear-gradient(90deg, #8b4513, #a0522d, #cd853f);
+}
+
+.race-card[data-race="firbolg"]::after {
+  background-image: url('../img/races/firbolg.jpg');
 }
 
 .race-card[data-race="dryad"]::before {
   background: linear-gradient(90deg, #228b22, #32cd32, #90ee90);
 }
 
+.race-card[data-race="dryad"]::after {
+  background-image: url('../img/races/dryad.jpg');
+}
+
 .race-card[data-race="machinus"]::before {
   background: linear-gradient(90deg, #696969, #808080, #a9a9a9);
+}
+
+.race-card[data-race="machinus"]::after {
+  background-image: url('../img/images/machinus.jpg');
 }
 
 .race-card[data-race="devan"]::before {
   background: linear-gradient(90deg, #daa520, #ffd700, #ffff00);
 }
 
+.race-card[data-race="devan"]::after {
+  background-image: url('../img/races/devan.jpg');
+}
+
 .race-card[data-race="avia"]::before {
   background: linear-gradient(90deg, #87ceeb, #b0e0e6, #f0f8ff);
+}
+
+.race-card[data-race="avia"]::after {
+  background-image: url('../img/races/avia.jpg');
 }
 
 .race-card[data-race="aetherial"]::before {
   background: linear-gradient(90deg, #e6e6fa, #d8bfd8, #dda0dd);
 }
 
+.race-card[data-race="aetherial"]::after {
+  background-image: url('../img/races/aetherial.jpg');
+}
+
 .race-card[data-race="hobgoblin"]::before {
   background: linear-gradient(90deg, #8b0000, #dc143c, #ff4500);
 }
 
+.race-card[data-race="hobgoblin"]::after {
+  background-image: url('../img/races/hobgoblin.jpg');
+}
+
 .race-card[data-race="halfblood"]::before {
   background: linear-gradient(90deg, #4b0082, #800080, #9932cc);
+}
+
+.race-card[data-race="halfblood"]::after {
+  background-image: url('../img/races/halfblood.jpg');
 }
 
 .race-card:hover {
@@ -1139,9 +1247,19 @@ body {
   border-color: #a0522d;
 }
 
+.race-card:hover::after {
+  opacity: 0.5;
+  filter: blur(6px) brightness(0.8);
+}
+
 .race-card.expanded {
   transform: scale(1.02);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.race-card.expanded::after {
+  filter: blur(4px) brightness(0.9);
+  opacity: 0.4;
 }
 
 .race-header {
@@ -1172,6 +1290,8 @@ body {
   border: 4px solid #8b4513;
   box-shadow: 0 8px 24px rgba(139, 69, 19, 0.3);
   transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
 }
 
 .race-header:hover .race-image-container {
@@ -1193,6 +1313,8 @@ body {
   text-shadow: 0 2px 4px rgba(93, 41, 6, 0.3);
   margin: 0;
   letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
 }
 
 .race-toggle-icon {

@@ -3,14 +3,43 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('D&D World script loaded successfully');
     
     // Mobile menu toggle functionality
-    const menuIcon = document.querySelector('.menu__icon');
-    const menuList = document.querySelector('.menu__list');
+    const menuIcon = document.querySelector('.icon-menu');
+    const menuBody = document.querySelector('.menu__body');
     
-    if (menuIcon && menuList) {
-        menuIcon.addEventListener('click', function() {
-            menuList.classList.toggle('active');
-            menuIcon.classList.toggle('active');
+    console.log('Mobile menu elements found:', { menuIcon, menuBody });
+    
+    if (menuIcon && menuBody) {
+        menuIcon.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Menu icon clicked');
+            document.body.classList.toggle('menu-open');
+            this.classList.toggle('active');
+            console.log('Menu state:', document.body.classList.contains('menu-open') ? 'open' : 'closed');
         });
+        
+        // Close menu when clicking on menu links
+        const menuLinks = document.querySelectorAll('.menu__link');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('Menu link clicked, closing menu');
+                document.body.classList.remove('menu-open');
+                menuIcon.classList.remove('active');
+            });
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!menuIcon.contains(e.target) && !menuBody.contains(e.target)) {
+                if (document.body.classList.contains('menu-open')) {
+                    console.log('Clicking outside menu, closing');
+                    document.body.classList.remove('menu-open');
+                    menuIcon.classList.remove('active');
+                }
+            }
+        });
+    } else {
+        console.error('Mobile menu elements not found:', { menuIcon, menuBody });
     }
     
     // Add smooth scrolling to all links
