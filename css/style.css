@@ -820,3 +820,421 @@ body {
     font-size: 1rem;
   }
 }
+
+/* ****************RACES PAGE STYLES**************** */
+
+/* Fantasy-themed race cards */
+.races-container {
+  padding: 2rem 0;
+  background: linear-gradient(135deg, #f4f1e8 0%, #e8dcc0 50%, #d4c4a8 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+.races-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="races" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0,0 L22,22 M22,0 L0,22" stroke="rgba(139,69,19,0.08)" stroke-width="0.5"/><circle cx="11" cy="11" r="2" fill="rgba(139,69,19,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23races)"/></svg>');
+  opacity: 0.4;
+}
+
+.race-search-container {
+  text-align: center;
+  margin: 2rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.race-search {
+  width: 100%;
+  max-width: 500px;
+  padding: 1rem 1.5rem;
+  border: 3px solid #8b4513;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #f4f1e8 0%, #e8dcc0 100%);
+  font-size: 1.1rem;
+  color: #2c1810;
+  box-shadow: 0 8px 24px rgba(139, 69, 19, 0.2);
+  transition: all 0.3s ease;
+}
+
+.race-search:focus {
+  outline: none;
+  border-color: #a0522d;
+  box-shadow: 0 12px 32px rgba(139, 69, 19, 0.3);
+  transform: translateY(-2px);
+}
+
+.race-search::placeholder {
+  color: #8b4513;
+  opacity: 0.7;
+}
+
+.races-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 3rem;
+  padding: 3rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  align-items: start;
+}
+
+.race-card {
+  background: linear-gradient(145deg, #f4f1e8 0%, #e8dcc0 100%);
+  border: 3px solid #8b4513;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 12px 40px rgba(139, 69, 19, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  align-self: start;
+}
+
+.race-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8b4513, #a0522d, #cd853f, #daa520);
+  opacity: 0.9;
+}
+
+/* Race-specific color themes */
+.race-card[data-race="human"]::before {
+  background: linear-gradient(90deg, #8b4513, #a0522d, #cd853f);
+}
+
+.race-card[data-race="elf"]::before {
+  background: linear-gradient(90deg, #556b2f, #6b8e23, #8fbc8f);
+}
+
+.race-card[data-race="dwarf"]::before {
+  background: linear-gradient(90deg, #8b4513, #a0522d, #cd853f);
+}
+
+.race-card[data-race="dragonborn"]::before {
+  background: linear-gradient(90deg, #8b0000, #dc143c, #ff4500);
+}
+
+.race-card[data-race="goliath"]::before {
+  background: linear-gradient(90deg, #696969, #808080, #a9a9a9);
+}
+
+.race-card[data-race="beastman"]::before {
+  background: linear-gradient(90deg, #556b2f, #6b8e23, #8fbc8f);
+}
+
+.race-card[data-race="orc"]::before {
+  background: linear-gradient(90deg, #2f4f4f, #556b2f, #6b8e23);
+}
+
+.race-card[data-race="tiefling"]::before {
+  background: linear-gradient(90deg, #4b0082, #800080, #9932cc);
+}
+
+.race-card[data-race="merman"]::before {
+  background: linear-gradient(90deg, #006994, #0080ff, #00bfff);
+}
+
+.race-card[data-race="lizardfolk"]::before {
+  background: linear-gradient(90deg, #556b2f, #6b8e23, #8fbc8f);
+}
+
+.race-card[data-race="fairy"]::before {
+  background: linear-gradient(90deg, #da70d6, #dda0dd, #ee82ee);
+}
+
+.race-card[data-race="firbolg"]::before {
+  background: linear-gradient(90deg, #8b4513, #a0522d, #cd853f);
+}
+
+.race-card[data-race="dryad"]::before {
+  background: linear-gradient(90deg, #228b22, #32cd32, #90ee90);
+}
+
+.race-card[data-race="machinus"]::before {
+  background: linear-gradient(90deg, #696969, #808080, #a9a9a9);
+}
+
+.race-card[data-race="devan"]::before {
+  background: linear-gradient(90deg, #daa520, #ffd700, #ffff00);
+}
+
+.race-card[data-race="avia"]::before {
+  background: linear-gradient(90deg, #87ceeb, #b0e0e6, #f0f8ff);
+}
+
+.race-card[data-race="aetherial"]::before {
+  background: linear-gradient(90deg, #e6e6fa, #d8bfd8, #dda0dd);
+}
+
+.race-card[data-race="hobgoblin"]::before {
+  background: linear-gradient(90deg, #8b0000, #dc143c, #ff4500);
+}
+
+.race-card[data-race="halfblood"]::before {
+  background: linear-gradient(90deg, #4b0082, #800080, #9932cc);
+}
+
+.race-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 48px rgba(139, 69, 19, 0.4);
+  border-color: #a0522d;
+}
+
+.race-card.expanded {
+  transform: scale(1.02);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.race-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #8b4513;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  gap: 1rem;
+}
+
+.race-header:hover {
+  background: rgba(139, 69, 19, 0.05);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: -1rem -1rem 1rem -1rem;
+}
+
+.race-image-container {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #8b4513;
+  box-shadow: 0 8px 24px rgba(139, 69, 19, 0.3);
+  transition: all 0.3s ease;
+}
+
+.race-header:hover .race-image-container {
+  transform: scale(1.1);
+  border-color: #a0522d;
+}
+
+.race-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.race-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #5d2906;
+  text-shadow: 0 2px 4px rgba(93, 41, 6, 0.3);
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.race-toggle-icon {
+  color: #8b4513;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+  font-weight: bold;
+}
+
+.race-content.collapsed {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  transition: all 0.3s ease;
+  height: 0;
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+
+.race-content:not(.collapsed) {
+  max-height: 2000px;
+  opacity: 1;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+  display: block;
+  position: relative;
+  pointer-events: auto;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #8b4513;
+  margin: 1.5rem 0 1rem 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #8b4513;
+  padding-bottom: 0.5rem;
+}
+
+.race-physical {
+  margin-bottom: 2rem;
+}
+
+.physical-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.physical-item {
+  background: linear-gradient(90deg, rgba(139, 69, 19, 0.1) 0%, rgba(139, 69, 19, 0.05) 100%);
+  padding: 1rem;
+  border-radius: 12px;
+  border-left: 4px solid #8b4513;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.physical-label {
+  font-weight: 600;
+  color: #8b4513;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.physical-value {
+  font-weight: 500;
+  color: #2c1810;
+}
+
+.race-features {
+  margin-bottom: 2rem;
+}
+
+.feature-section {
+  margin-bottom: 1.5rem;
+}
+
+.feature-subtitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #8b4513;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.feature-text {
+  line-height: 1.6;
+  color: #2c1810;
+  text-align: justify;
+  margin: 0;
+}
+
+.race-bonus {
+  margin-bottom: 1rem;
+}
+
+.bonus-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bonus-item {
+  background: linear-gradient(90deg, rgba(139, 69, 19, 0.1) 0%, rgba(139, 69, 19, 0.05) 100%);
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border-left: 4px solid #8b4513;
+  color: #2c1810;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bonus-item::before {
+  content: '✦';
+  position: absolute;
+  left: -8px;
+  top: 1rem;
+  color: #8b4513;
+  font-size: 0.8rem;
+  text-shadow: 0 0 8px rgba(139, 69, 19, 0.5);
+}
+
+.bonus-item:hover {
+  background: linear-gradient(90deg, rgba(139, 69, 19, 0.2) 0%, rgba(160, 82, 45, 0.15) 100%);
+  transform: translateX(4px);
+  border-left-color: #a0522d;
+}
+
+/* Responsive design for races */
+@media (max-width: 768px) {
+  .races-grid {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    gap: 2rem;
+  }
+  
+  .race-card {
+    padding: 1.5rem;
+  }
+  
+  .race-image-container {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .race-name {
+    font-size: 1.5rem;
+  }
+  
+  .physical-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .race-search {
+    max-width: 100%;
+    margin: 0 1rem;
+  }
+}
+
+/* Loading and error states */
+.loading {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: #8b4513;
+  font-weight: 500;
+}
+
+.error-message {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: #dc143c;
+  font-weight: 500;
+}

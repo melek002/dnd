@@ -37,44 +37,24 @@
         <div class="main__container main__container_pages">
           <h1 class="main__title">Races</h1>
           <div class="main__text main__text_pages">
-            Peoples and cultures: origins, traits, and notable histories across the world.
+            Diverse peoples: from noble humans to mystical elves, each with unique traits and abilities.
           </div>
         </div>
       </section>
-      <section class="page__services services-page">
-        <div class="services-page__container">
-          <div class="services-page__item">
-            <div class="services-page__column">
-              <div class="services-page__content">
-                <h2 class="services-page__title title">Lineages & Origins</h2>
-                <div class="services-page__text">
-                  <p>Summarize core races, subraces, and their mythic beginnings.</p>
-                </div>
-              </div>
-              <div class="services-page__img">
-                <img src="img/services/services_page_placeholder.jpg" alt="races" />
-              </div>
-            </div>
-          </div>
-          <div class="services-page__item">
-            <div class="services-page__column">
-              <div class="services-page__img">
-                <img src="img/services/services_page_placeholder.jpg" alt="cultures" />
-              </div>
-              <div class="services-page__content">
-                <h2 class="services-page__title title">Cultures & Societies</h2>
-                <div class="services-page__text">
-                  <p>Detail languages, customs, and inter-racial relations.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+      <section class="races-container">
+        <div class="race-search-container">
+          <input type="text" id="race-search" class="race-search" placeholder="Search races..." />
+        </div>
+        <div id="races-container">
+          <!-- Race cards will be dynamically loaded here -->
+          <div class="loading">Loading race data...</div>
         </div>
       </section>
     </main>
     
   </div>
   <script src="js/script.js"></script>
+  <script src="js/races.js"></script>
 </body>
 
 </html>
