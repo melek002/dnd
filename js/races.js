@@ -3,6 +3,7 @@ class RaceDataRenderer {
     constructor() {
         this.racesData = null;
         this.container = null;
+        this.filteredRaces = null;
     }
 
     async loadRaceData() {
@@ -398,6 +399,7 @@ class RaceDataRenderer {
             ]
         };
 
+        this.filteredRaces = this.racesData.races;
         return this.racesData;
     }
 
@@ -408,12 +410,12 @@ class RaceDataRenderer {
             return;
         }
 
-        if (!this.racesData || !this.racesData.races) {
-            this.container.innerHTML = '<p class="error-message">No race data available.</p>';
+        if (!this.filteredRaces || !this.filteredRaces.length) {
+            this.container.innerHTML = '<p class="error-message">No races found matching your search.</p>';
             return;
         }
 
-        const racesHTML = this.racesData.races.map(raceInfo =>
+        const racesHTML = this.filteredRaces.map(raceInfo =>
             this.createRaceCard(raceInfo)
         ).join('');
 
@@ -487,6 +489,21 @@ class RaceDataRenderer {
         `;
     }
 
+    searchRaces(query) {
+        if (!query.trim()) {
+            this.filteredRaces = this.racesData.races;
+        } else {
+            const searchTerm = query.toLowerCase();
+            this.filteredRaces = this.racesData.races.filter(race => 
+                race.name.toLowerCase().includes(searchTerm) ||
+                race.features.physical.toLowerCase().includes(searchTerm) ||
+                race.features.cultural.toLowerCase().includes(searchTerm) ||
+                race.racialBonus.some(bonus => bonus.toLowerCase().includes(searchTerm))
+            );
+        }
+        this.renderRaces();
+    }
+
     animateCards() {
         const cards = this.container.querySelectorAll('.race-card');
         cards.forEach((card, index) => {
@@ -530,6 +547,14 @@ document.addEventListener('DOMContentLoaded', async function() {
     // Load and render race data
     await renderer.loadRaceData();
     renderer.renderRaces();
+
+    // Set up search functionality
+    const searchInput = document.getElementById('race-search');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            renderer.searchRaces(e.target.value);
+        });
+    }
 
     // Make renderer available globally for potential updates
     window.raceRenderer = renderer;

@@ -14,11 +14,12 @@
       <div class="header__menu menu">
         <nav class="menu__body">
           <ul class="menu__list">
-            <li class="menu__item"><a class="menu__link" href="index.html">Home</a></li>
-            <li class="menu__item"><a class="menu__link" href="classes.html">Classes</a></li>
-            <li class="menu__item"><a class="menu__link" href="races.html">Races</a></li>
-            <li class="menu__item"><a class="menu__link" href="kingdoms.html">Kingdoms</a></li>
-            <li class="menu__item"><a class="menu__link" href="gods.html">Gods</a></li>
+            <li class="menu__item"><a href="index.html" class="menu__link">Home</a></li>
+            <li class="menu__item"><a href="gods.html" class="menu__link active">Gods</a></li>
+            <li class="menu__item"><a href="races.html" class="menu__link">Races</a></li>
+            <li class="menu__item"><a href="classes.html" class="menu__link">Classes</a></li>
+            <li class="menu__item"><a href="kingdoms.html" class="menu__link">Kingdoms</a></li>
+            <li class="menu__item"><a href="rules.html" class="menu__link">Rules</a></li>
           </ul>
         </nav>
         <button type="button" class="icon-menu"><span></span></button>
@@ -26,66 +27,144 @@
     </div>
   </header>
 
-  <main class="main main_pages">
-    <div class="main__container">
-      <div class="main__body">
-        <div class="main__content">
-          <div class="main__caption">Pantheon</div>
-          <h1 class="main__title title">Gods of the Realms</h1>
-          <p class="main__text">Discover the deities that shape the world — patrons of light and darkness, guardians of nature, and keepers of fate.</p>
+  <main class="page">
+    <section class="gods-container">
+      <div class="gods-grid">
+        <div class="god-category god-category--omni">
+          <h3 class="god-category-title">The Omni Gods</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Creator God O</span></div>
+          </div>
+        </div>
+        <div class="god-category god-category--greater">
+          <h3 class="god-category-title">The Greater Gods</h3>
+          <div class="god-subcategory">
+            <h4 class="god-subcategory-title">The Four Gods of Seasons</h4>
+            <div class="god-list">
+              <div class="god-chip"><span class="god-title">Printomus</span><span class="god-desc">God of Nature and Spring</span></div>
+              <div class="god-chip"><span class="god-title">Frodia</span><span class="god-desc">Goddess of Frost and Winter</span></div>
+              <div class="god-chip"><span class="god-title">Etinus</span><span class="god-desc">God of Sun and Summer</span></div>
+              <div class="god-chip"><span class="god-title">Ventorios</span><span class="god-desc">God of Storms and Autumn</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="god-category god-category--supreme">
+          <h3 class="god-category-title">The Supreme Gods</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Herakor</span><span class="god-desc">God of the Underworld</span></div>
+            <div class="god-chip"><span class="god-title">Inferdeus</span><span class="god-desc">God of Devils and Hell</span></div>
+            <div class="god-chip"><span class="god-title">Magekeen</span><span class="god-desc">Goddess of Magic</span></div>
+            <div class="god-chip"><span class="god-title">Elym</span><span class="god-desc">God of Elements</span></div>
+          </div>
+        </div>
+        <div class="god-category god-category--primordial">
+          <h3 class="god-category-title">The Primordial Gods</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Arbara</span><span class="god-desc">Goddess of Life and Nature</span></div>
+            <div class="god-chip"><span class="god-title">Morta</span><span class="god-desc">Goddess of Death</span></div>
+            <div class="god-chip"><span class="god-title">Tempia</span><span class="god-desc">Goddess of Time</span></div>
+            <div class="god-chip"><span class="god-title">Esapion</span><span class="god-desc">God of Space</span></div>
+          </div>
+        </div>
+        <div class="god-category god-category--seasons">
+          <h3 class="god-category-title">The Four Gods of Seasons</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Printomus</span><span class="god-desc">God of Nature and Spring</span></div>
+            <div class="god-chip"><span class="god-title">Frodia</span><span class="god-desc">Goddess of Frost and Winter</span></div>
+            <div class="god-chip"><span class="god-title">Etinus</span><span class="god-desc">God of Sun and Summer</span></div>
+            <div class="god-chip"><span class="god-title">Ventorios</span><span class="god-desc">God of Storms and Autumn</span></div>
+          </div>
+        </div>
+        <div class="god-category god-category--emotions">
+          <h3 class="god-category-title">The Seven Gods of Emotions</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Colaris</span><span class="god-desc">God of Wrath, Rage and Vengeance</span></div>
+            <div class="god-chip"><span class="god-title">Cupadin</span><span class="god-desc">Goddess of Greed and Avarice</span></div>
+            <div class="god-chip"><span class="god-title">Peuraio</span><span class="god-desc">God of Fear and Horrors</span></div>
+            <div class="god-chip"><span class="god-title">Volon</span><span class="god-desc">God of Strength and Willpower</span></div>
+            <div class="god-chip"><span class="god-title">Sporial</span><span class="god-desc">Goddess of Hope</span></div>
+            <div class="god-chip"><span class="god-title">Amora</span><span class="god-desc">Goddess of Love</span></div>
+            <div class="god-chip"><span class="god-title">Senty</span><span class="god-desc">God of Compassion and Empathy</span></div>
+          </div>
+        </div>
+        <div class="god-category god-category--elements">
+          <h3 class="god-category-title">The Seven Gods of Elements</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Feunrir</span><span class="god-desc">God of Flames</span></div>
+            <div class="god-chip"><span class="god-title">Ealice</span><span class="god-desc">Goddess of Oceans</span></div>
+            <div class="god-chip"><span class="god-title">Motagin</span><span class="god-desc">Goddess of Mountains</span></div>
+            <div class="god-chip"><span class="god-title">Atomisoph</span><span class="god-desc">God of Air</span></div>
+            <div class="god-chip"><span class="god-title">Eclairia</span><span class="god-desc">Goddess of Lightning</span></div>
+            <div class="god-chip"><span class="god-title">Tenbrior</span><span class="god-desc">God of Darkness</span></div>
+            <div class="god-chip"><span class="god-title">Ecielia</span><span class="god-desc">Goddess of the Cosmos</span></div>
+          </div>
+        </div>
+        <div class="god-category god-category--concepts">
+          <h3 class="god-category-title">The Gods of Worldly Concepts</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Guerriom</span><span class="god-desc">God of War</span></div>
+            <div class="god-chip"><span class="god-title">Paxi</span><span class="god-desc">God of Peace</span></div>
+            <div class="god-chip"><span class="god-title">Dragneer</span><span class="god-desc">God of Dragons</span></div>
+            <div class="god-chip"><span class="god-title">Chanssik</span><span class="god-desc">Goddess of Luck and Fate</span></div>
+            <div class="god-chip"><span class="god-title">Sovir</span><span class="god-desc">Goddess of Knowledge and Justice</span></div>
+            <div class="god-chip"><span class="god-title">Nucleos</span><span class="god-desc">God of Energy</span></div>
+            <div class="god-chip"><span class="god-title">Modiom</span><span class="god-desc">God of Technology</span></div>
+            <div class="god-chip"><span class="god-title">Biolemer</span><span class="god-desc">God of Data and Digital</span></div>
+            <div class="god-chip"><span class="god-title">Aramia</span><span class="god-desc">Goddess of Weapons</span></div>
+            <div class="god-chip"><span class="god-title">Solaria</span><span class="god-desc">Goddess of Wealth and Business</span></div>
+          </div>
+        </div>
+        <div class="god-category god-category--new">
+          <h3 class="god-category-title">The New Gods</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Oloyarus</span><span class="god-desc">The Hunter God, God of the Hunt and Forest</span></div>
+            <div class="god-chip"><span class="god-title">Holgurn</span><span class="god-desc">The Forge God, God of the Rock and Metal</span></div>
+            <div class="god-chip"><span class="god-title">Igris</span><span class="god-desc">The Dragon God, God of Mysticism</span></div>
+            <div class="god-chip"><span class="god-title">Egziath</span><span class="god-desc">The Giant God, God of Glory and Strength</span></div>
+            <div class="god-chip"><span class="god-title">Arzoqus</span><span class="god-desc">The Lizardfolk God</span></div>
+            <div class="god-chip"><span class="god-title">Xoruk</span><span class="god-desc">The Orc God</span></div>
+            <div class="god-chip"><span class="god-title">Kasima</span><span class="god-desc">Goddess of the Sea and the Deep</span></div>
+            <div class="god-chip"><span class="god-title">Fargos</span><span class="god-desc">God of Mischief</span></div>
+          </div>
+        </div>
+        <div class="god-category god-category--ydeyas">
+          <h3 class="god-category-title">The Deities of Ydeyas</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Arbara</span><span class="god-desc">Goddess of Life and Nature</span></div>
+            <div class="god-chip"><span class="god-title">Morta</span><span class="god-desc">Goddess of Death</span></div>
+            <div class="god-chip"><span class="god-title">Tempia</span><span class="god-desc">Goddess of Time</span></div>
+            <div class="god-chip"><span class="god-title">Esapion</span><span class="god-desc">God of Space</span></div>
+            <div class="god-chip"><span class="god-title">Herakor</span><span class="god-desc">God of the Underworld</span></div>
+            <div class="god-chip"><span class="god-title">Inferdeus</span><span class="god-desc">God of Devils and Hell</span></div>
+            <div class="god-chip"><span class="god-title">Magekeen</span><span class="god-desc">Goddess of Magic</span></div>
+            <div class="god-chip"><span class="god-title">Elym</span><span class="god-desc">God of Elements</span></div>
+          </div>
+        </div>
+        <div class="god-category god-category--eodor">
+          <h3 class="god-category-title">The Deities of Eodor</h3>
+          <div class="god-list">
+            <div class="god-chip"><span class="god-title">Voslios</span><span class="god-desc">God of Stars</span></div>
+            <div class="god-chip"><span class="god-title">Veher</span><span class="god-desc">God of Sea and Travels</span></div>
+            <div class="god-chip"><span class="god-title">Rholios</span><span class="god-desc">God of Ice and Snow</span></div>
+            <div class="god-chip"><span class="god-title">Axtix</span><span class="god-desc">Demon Goddess</span></div>
+            <div class="god-chip"><span class="god-title">Oaldir</span><span class="god-desc">God of Swords</span></div>
+            <div class="god-chip"><span class="god-title">Galrutrun</span><span class="god-desc">The Three Tailed God</span></div>
+            <div class="god-chip"><span class="god-title">The One From Within</span></div>
+            <div class="god-chip"><span class="god-title">Dhorbis</span><span class="god-desc">God of Laws</span></div>
+            <div class="god-chip"><span class="god-title">Pheros</span><span class="god-desc">The God of the Grail</span></div>
+            <div class="god-chip"><span class="god-title">Vytarys</span><span class="god-desc">Goddess of Victory and Glory</span></div>
+            <div class="god-chip"><span class="god-title">Ealdir</span><span class="god-desc">God of the Forests</span></div>
+            <div class="god-chip"><span class="god-title">Pheeyar</span><span class="god-desc">The Iron God</span></div>
+            <div class="god-chip"><span class="god-title">Zoena</span><span class="god-desc">Goddess of the Sand</span></div>
+            <div class="god-chip"><span class="god-title">Themera</span><span class="god-desc">The Elven Goddess</span></div>
+            <div class="god-chip"><span class="god-title">Eses</span><span class="god-desc">God of Balance and Harmony</span></div>
+            <div class="god-chip"><span class="god-title">Ythys</span><span class="god-desc">The Green Queen</span></div>
+            <div class="god-chip"><span class="god-title">Nather</span><span class="god-desc">The Unknown God</span></div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   </main>
-
-  <section class="pantheon">
-    <div class="pantheon__container">
-      <div class="pantheon__header">
-        <h2 class="title">The Pantheon</h2>
-        <p>Selected deities and their domains.</p>
-      </div>
-      <div class="classes-grid">
-        <div class="class-card" data-class="light">
-          <div class="class-header">
-            <h3 class="class-name">Lathander</h3>
-          </div>
-          <div class="class-content">
-            <h4 class="abilities-title">Domains</h4>
-            <ul class="abilities-list">
-              <li class="ability-item"><div class="ability-header"><h5 class="ability-name">Dawn</h5></div><p class="ability-description">Patron of birth and renewal.</p></li>
-              <li class="ability-item"><div class="ability-header"><h5 class="ability-name">Vitality</h5></div><p class="ability-description">Inspires growth and creativity.</p></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="class-card" data-class="nature">
-          <div class="class-header">
-            <h3 class="class-name">Silvanus</h3>
-          </div>
-          <div class="class-content">
-            <h4 class="abilities-title">Domains</h4>
-            <ul class="abilities-list">
-              <li class="ability-item"><div class="ability-header"><h5 class="ability-name">Wilds</h5></div><p class="ability-description">Protector of untamed nature.</p></li>
-              <li class="ability-item"><div class="ability-header"><h5 class="ability-name">Balance</h5></div><p class="ability-description">Keeps the cycle of life in harmony.</p></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="class-card" data-class="knowledge">
-          <div class="class-header">
-            <h3 class="class-name">Oghma</h3>
-          </div>
-          <div class="class-content">
-            <h4 class="abilities-title">Domains</h4>
-            <ul class="abilities-list">
-              <li class="ability-item"><div class="ability-header"><h5 class="ability-name">Lore</h5></div><p class="ability-description">Patron of knowledge and inspiration.</p></li>
-              <li class="ability-item"><div class="ability-header"><h5 class="ability-name">Invention</h5></div><p class="ability-description">Spark of discovery and craft.</p></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <script src="js/script.js"></script>
 </body>
