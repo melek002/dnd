@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Test</title>
+    <style>
+        .test-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border: 2px solid #333;
+            margin: 10px;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Testing Race Images</h1>
+    
+    <h2>Testing individual images:</h2>
+    <img src="img/races/human.jpg" alt="Human" class="test-image" onerror="this.parentNode.innerHTML += '<span class=\"error\">Failed to load human.jpg</span>'">
+    <img src="img/races/elf.jpg" alt="Elf" class="test-image" onerror="this.parentNode.innerHTML += '<span class=\"error\">Failed to load elf.jpg</span>'">
+    <img src="img/races/dwarf.jpg" alt="Dwarf" class="test-image" onerror="this.parentNode.innerHTML += '<span class=\"error\">Failed to load dwarf.jpg</span>'">
+    <img src="img/races/dragonborn.jpg" alt="Dragonborn" class="test-image" onerror="this.parentNode.innerHTML += '<span class=\"error\">Failed to load dragonborn.jpg</span>'">
+    
+    <h2>Testing with placeholder fallback:</h2>
+    <img src="img/races/placeholder.jpg" alt="Placeholder" class="test-image" onerror="this.parentNode.innerHTML += '<span class=\"error\">Failed to load placeholder.jpg</span>'">
+    
+    <script>
+        // Test if images are accessible
+        const testImages = [
+            'img/races/human.jpg',
+            'img/races/elf.jpg',
+            'img/races/dwarf.jpg',
+            'img/races/dragonborn.jpg',
+            'img/races/placeholder.jpg'
+        ];
+        
+        testImages.forEach(src => {
+            fetch(src)
+                .then(response => {
+                    if (response.ok) {
+                        console.log(`✅ ${src} is accessible`);
+                    } else {
+                        console.log(`❌ ${src} returned status: ${response.status}`);
+                    }
+                })
+                .catch(error => {
+                    console.log(`❌ ${src} error:`, error);
+                });
+        });
+    </script>
+</body>
+</html>

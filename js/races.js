@@ -12,6 +12,7 @@ class RaceDataRenderer {
             const response = await fetch('race_data.json');
             if (response.ok) {
                 this.racesData = await response.json();
+                console.log('Loaded race data from JSON file:', this.racesData);
                 return this.racesData;
             }
         } catch (error) {
@@ -19,6 +20,7 @@ class RaceDataRenderer {
         }
 
         // Fallback to embedded data - using the complete race data from your description
+        console.log('Using embedded race data');
         this.racesData = {
             "races": [
                 {
@@ -410,6 +412,9 @@ class RaceDataRenderer {
             return;
         }
 
+        console.log('Rendering races. Total races:', this.filteredRaces ? this.filteredRaces.length : 'undefined');
+        console.log('Filtered races:', this.filteredRaces);
+
         if (!this.filteredRaces || !this.filteredRaces.length) {
             this.container.innerHTML = '<p class="error-message">No races found matching your search.</p>';
             return;
@@ -434,11 +439,16 @@ class RaceDataRenderer {
             `<li class="bonus-item">${bonus}</li>`
         ).join('');
 
+        // Debug logging
+        console.log(`Creating card for ${raceInfo.name} with image: ${raceInfo.image}`);
+
         return `
             <div class="race-card" data-race="${raceInfo.name.toLowerCase()}">
                 <div class="race-header" onclick="toggleRaceDetails(this)">
                     <div class="race-image-container">
-                        <img src="${raceInfo.image}" alt="${raceInfo.name}" class="race-image" onerror="this.src='img/races/placeholder.jpg'">
+                        <img src="${raceInfo.image}" alt="${raceInfo.name}" class="race-image" 
+                             onerror="this.src='img/races/placeholder.jpg'; console.log('Image failed to load:', this.src);"
+                             onload="console.log('Image loaded successfully:', this.src)">
                     </div>
                     <h3 class="race-name">${raceInfo.name}</h3>
                     <span class="race-toggle-icon">▼</span>
